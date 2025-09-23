@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Administração de Usuários</h2>
+
+<div class="admin-section">
+    <h3>Criar Novo Usuário</h3>
+    <form method="POST" action="{{ url_for('criar_usuario') }}">
+        <div class="form-group">
+            <label for="username">Usuário:</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Senha:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <div class="form-group">
+            <label>
+                <input type="checkbox" name="is_admin"> Administrador
+            </label>
+        </div>
+        <button type="submit">Criar Usuário</button>
+    </form>
+</div>
+
+<div class="admin-section">
+    <h3>Usuários Existentes</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Usuário</th>
+                <th>Tipo</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for usuario in usuarios %}
+            <tr>
+                <td>{{ usuario.id }}</td>
+                <td>{{ usuario.username }}</td>
+                <td>{{ 'Administrador' if usuario.is_admin else 'Usuário Comum' }}</td>
+                <td>{{ 'Ativo' if usuario.is_active else 'Inativo' }}</td>
+                <td>
+                    <!-- Botão de editar com link direto para a página de edição -->
+                    <a href="{{ url_for('editar_usuario', id=usuario.id) }}" class="btn-edit">Editar</a>
+
+                    {% if usuario.username != 'admin' %}
+                    <button class="btn-delete" onclick="excluirUsuario({{ usuario.id }})">Excluir</button>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function excluirUsuario(id) {
+        if (confirm('Tem certeza que deseja excluir este usuário?')) {
+            window.location.href = '/excluir_usuario/' + id;
+        }
+    }
+</script>
+
+<style>
+    /* Estilos para os botões */
+    .btn-edit {
+        background-color: #ffc107;
+        color: #000;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        margin-right: 5px;
+    }
+
+    .btn-delete {
+        background-color: #dc3545;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .btn-edit:hover, .btn-delete:hover {
+        opacity: 0.8;
+    }
+
+    /* Estilos para a tabela */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    th {
+        background-color: #f2f2f2;
+    }
+
+    /* Estilos para as seções */
+    .admin-section {
+        margin-bottom: 30px;
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+
+    button[type="submit"] {
+        background-color: #007bff;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    button[type="submit"]:hover {
+        background-color: #0056b3;
+    }
+</style>
+{% endblock %}

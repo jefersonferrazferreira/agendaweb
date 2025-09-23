@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Início{% endblock %}
+
+{% block content %}
+<h2>Lista de Contatos</h2>
+
+{% if contatos %}
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Telefone</th>
+                <th>Email</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for contato in contatos %}
+            <tr>
+                <td>{{ contato.nome }}</td>
+                <td>{{ contato.telefone }}</td>
+                <td>{{ contato.email or '-' }}</td>
+                <td class="actions">
+                    <a href="{{ url_for('editar_contato', id=contato.id) }}" class="btn btn-edit">Editar</a>
+                    <a href="{{ url_for('excluir_contato', id=contato.id) }}" class="btn btn-delete" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>Nenhum contato cadastrado ainda. <a href="{{ url_for('adicionar_contato') }}">Adicione o primeiro!</a></p>
+{% endif %}
+{% endblock %}

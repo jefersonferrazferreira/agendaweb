@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>{% if compromisso %}Editar{% else %}Criar{% endif %} Compromisso</h2>
+
+<form method="POST" action="{% if compromisso %}{{ url_for('editar_compromisso', id=compromisso.id) }}{% else %}{{ url_for('criar_compromisso') }}{% endif %}">
+    <div class="form-group">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" value="{{ compromisso.nome if compromisso }}" required>
+    </div>
+    <div class="form-group">
+        <label for="descricao">Descrição:</label>
+        <textarea id="descricao" name="descricao">{{ compromisso.descricao if compromisso }}</textarea>
+    </div>
+    <div class="form-group">
+        <label for="data_hora">Data e Hora:</label>
+        <input type="datetime-local" id="data_hora" name="data_hora"
+               value="{{ compromisso.data_hora.strftime('%Y-%m-%dT%H:%M') if compromisso }}" required>
+    </div>
+    <button type="submit">Salvar</button>
+    <button type="button" onclick="window.location.href='{{ url_for('agenda') }}'">Cancelar</button>
+</form>
+{% endblock %}
